@@ -1,0 +1,113 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "jump for brainrot",
+   LoadingTitle = "botak hubs",
+   LoadingSubtitle = "by botak hubs",
+   ConfigurationSaving = {
+      Enabled = false
+   },
+   Discord = {
+      Enabled = false
+   },
+   KeySystem = false
+})
+
+-- [[ TWEEN LOGIC (Speed: 600) ]] --
+local function tweenTp(targetCFrame)
+    local char = game.Players.LocalPlayer.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        local root = char.HumanoidRootPart
+        local distance = (root.Position - targetCFrame.Position).Magnitude
+        local speed = 600
+        local duration = distance / speed
+        
+        local tween = game:GetService("TweenService"):Create(root, TweenInfo.new(duration, Enum.EasingStyle.Linear), {CFrame = targetCFrame})
+        tween:Play()
+    end
+end
+
+-- [[ TABS ]] --
+local MainTab = Window:CreateTab("Main", 4483362458)
+local TeleportTab = Window:CreateTab("Teleports", 4483345906)
+
+-- [[ MAIN TAB ]] --
+
+MainTab:CreateSlider({
+   Name = "Jump Power",
+   Range = {1, 500},
+   Increment = 1,
+   Suffix = "Power",
+   CurrentValue = 50,
+   Flag = "JumpSlider",
+   Callback = function(Value)
+      local char = game.Players.LocalPlayer.Character
+      if char and char:FindFirstChild("Humanoid") then
+          char.Humanoid.JumpPower = Value
+          char.Humanoid.UseJumpPower = true
+      end
+   end,
+})
+
+MainTab:CreateToggle({
+   Name = "Instant Interact",
+   CurrentValue = false,
+   Flag = "InstantInteract",
+   Callback = function(Value)
+      _G.InstantInteract = Value
+      task.spawn(function()
+          while _G.InstantInteract do
+              for _, v in pairs(game:GetDescendants()) do
+                  if v:IsA("ProximityPrompt") then
+                      v.HoldDuration = 0
+                  end
+              end
+              task.wait(0.5)
+          end
+      end)
+   end,
+})
+
+-- [[ TELEPORT TAB ]] --
+
+TeleportTab:CreateButton({
+   Name = "Lobby Zones",
+   Callback = function()
+      tweenTp(CFrame.new(-16.5000896, 18.0500011, 120.000122, 0, 0, 1, 0, 1, -0, -1, 0, 0))
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "Secret / God Zones",
+   Callback = function()
+      tweenTp(CFrame.new(907.5, 355, -0.000213623047, -1, 8.74227766e-08, 0, 8.74227766e-08, 1, 8.74227766e-08, 7.64274186e-15, 8.74227766e-08, -1))
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "God Zones / Secret 2",
+   Callback = function()
+      tweenTp(CFrame.new(984.5, 434, -0.000213623047, -1, 0, 0, 0, 1, 0, 0, 0, -1))
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "Celestial Zones",
+   Callback = function()
+      tweenTp(CFrame.new(1144.5, 609, 0.000366210938, -1, 0, 0, 0, 1, 0, 0, 0, -1))
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "Divine Zones",
+   Callback = function()
+      tweenTp(CFrame.new(1304.5, 804, 0.00032043457, -1, 0, 0, 0, 1, 0, 0, 0, -1))
+   end,
+})
+
+Rayfield:Notify({
+   Title = "botak hubs Loaded",
+   Content = "Brainrot mode activated.",
+   Duration = 5,
+   Image = 4483362458,
+})
